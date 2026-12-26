@@ -1,0 +1,5 @@
+.env
+*.pth
+*.pkl
+__pycache__/
+data/
