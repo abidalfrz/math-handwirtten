@@ -1,4 +1,4 @@
-# MathVision — Handwritten Math Symbol Recognition
+# MathVision: Handwritten Math Symbol Recognition
 
 > A full-stack machine learning application for recognizing handwritten mathematical symbols in real time, powered by **PyTorch**, **FastAPI**, **Go**, **PostgreSQL**, and **Next.js**.
 
@@ -28,13 +28,14 @@
 - [Environment Variables](#environment-variables)
 - [API Reference](#api-reference)
 - [Model Overview](#model-overview)
+- [Acknowledgments](#acknowledgments)
 - [License](#license)
 
 ---
 
 ## About the Project
 
-**MathVision** is an end-to-end machine learning web application that classifies handwritten mathematical symbols from either an interactive browser canvas or uploaded image files.
+An end-to-end machine learning web application that classifies handwritten mathematical symbols from either an interactive browser canvas or uploaded image files.
 
 The system is intentionally split into three decoupled services to mirror production-grade ML engineering:
 
@@ -298,6 +299,12 @@ curl -X POST http://localhost:8080/api/predict \
 - **Classifier Head**: `Linear(in_features, 128) → BatchNorm1d → ReLU → Dropout(0.3) → Linear(128, 19)`.
 - **Preprocessing**: Convert to RGB → Resize to `224 × 224` → Scale to `[0, 1]` → ImageNet normalization (`mean=[0.485, 0.456, 0.406]`, `std=[0.229, 0.224, 0.225]`).
 - **Training Notebook**: See [`notebook/main.ipynb`](notebook/main.ipynb) for dataset preparation and training details.
+
+---
+
+## Acknowledgments
+
+- **Dataset**: [Handwritten Math Symbols](https://www.kaggle.com/datasets/sagyamthapa/handwritten-math-symbols) by Sagyam Thapa on Kaggle.
 
 ---
 
