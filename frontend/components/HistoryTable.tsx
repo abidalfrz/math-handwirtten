@@ -46,7 +46,6 @@ export default function HistoryTable({
                 <th className="py-3 pr-4">Symbol</th>
                 <th className="py-3 pr-4">Confidence</th>
                 <th className="py-3 pr-4">Filename</th>
-                <th className="py-3 pr-4">Model</th>
                 <th className="py-3 text-right">Time</th>
               </tr>
             </thead>
@@ -70,11 +69,7 @@ export default function HistoryTable({
                   <td className="max-w-[180px] truncate py-3 pr-4 text-slate-400">
                     {item.filename}
                   </td>
-                  <td className="py-3 pr-4">
-                    <span className="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-xs text-slate-300">
-                      {item.model_version}
-                    </span>
-                  </td>
+                  
                   <td className="whitespace-nowrap py-3 text-right text-xs text-slate-500">
                     {new Date(item.created_at).toLocaleString()}
                   </td>

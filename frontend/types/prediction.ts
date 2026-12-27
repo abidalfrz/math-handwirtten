@@ -3,6 +3,5 @@ export interface Prediction {
     filename: string;
     predicted_label: string;
     confidence: number;
-    model_version: string;
     created_at: string; 
 }

@@ -30,7 +30,6 @@ func (s *predictionService) PredictAndSave(ctx context.Context, filename string,
 		Filename:       filename,
 		PredictedLabel: aiResp.Prediction,
 		Confidence:     aiResp.Confidence,
-		ModelVersion:   aiResp.ModelVersion,
 	}
 	return s.repo.Create(ctx, pred)
 }

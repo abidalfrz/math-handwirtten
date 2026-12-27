@@ -19,14 +19,12 @@ type Prediction struct {
 	Filename	   string    `json:"filename"`
 	PredictedLabel string    `json:"predicted_label"`
 	Confidence     float64   `json:"confidence"`
-	ModelVersion   string    `json:"model_version"`
 	CreatedAt      time.Time `json:"created_at"`
 }
 
 type AIResponse struct {
 	Prediction   string  `json:"prediction"`
 	Confidence   float64 `json:"confidence"`
-	ModelVersion string  `json:"model_version"`
 }
 
 type AIClient interface {

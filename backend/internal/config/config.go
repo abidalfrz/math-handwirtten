@@ -14,9 +14,15 @@ type Config struct {
 
 func Load() Config {
 	_ = godotenv.Load() 
+	postgresPort := getEnv("POSTGRES_PORT", "5432")
+	postgresHost := getEnv("POSTGRES_HOST", "localhost")
+	postgresUser := getEnv("POSTGRES_USER", "postgres")
+	postgresPassword := getEnv("POSTGRES_PASSWORD", "postgres")
+	dbName := getEnv("DB_NAME", "mydb")
+	dbURL := "postgres://" + postgresUser + ":" + postgresPassword + "@" + postgresHost + ":" + postgresPort + "/" + dbName + "?sslmode=disable"
 	return Config{
 		AppPort: getEnv("APP_PORT", "8080"),
-		DatabaseURL: getEnv("DATABASE_URL", "postgres://postgres:postgres@localhost:5432/mydb?sslmode=disable"),
+		DatabaseURL: dbURL,
 		AIServiceURL: getEnv("AI_SERVICE_URL", "http://localhost:8000/api/predict"),
 	}
 }

@@ -18,19 +18,18 @@ func NewPredictionRepository(db *sql.DB) domain.PredictionRepository {
 
 func (r *postgresPredictionRepo) Create(ctx context.Context, p *domain.Prediction) (*domain.Prediction, error) {
 	const query = `
-		INSERT INTO predictions (filename, predicted_label, confidence, model_version)
-		VALUES ($1, $2, $3, $4)
-		RETURNING id, filename, predicted_label, confidence, model_version, created_at
+		INSERT INTO predictions (filename, predicted_label, confidence)
+		VALUES ($1, $2, $3)
+		RETURNING id, filename, predicted_label, confidence, created_at
 	`
 	var saved domain.Prediction
 	err := r.db.QueryRowContext(ctx, query,
-		p.Filename, p.PredictedLabel, p.Confidence, p.ModelVersion,
+		p.Filename, p.PredictedLabel, p.Confidence,
 	).Scan(
 		&saved.ID,
 		&saved.Filename,
 		&saved.PredictedLabel,
 		&saved.Confidence,
-		&saved.ModelVersion,
 		&saved.CreatedAt,
 	)
 	if err != nil {
@@ -41,7 +40,7 @@ func (r *postgresPredictionRepo) Create(ctx context.Context, p *domain.Predictio
 
 func (r *postgresPredictionRepo) FindByID(ctx context.Context, id int64) (*domain.Prediction, error) {
 	const query = `
-		SELECT id, filename, predicted_label, confidence, model_version, created_at
+		SELECT id, filename, predicted_label, confidence, created_at
 		FROM predictions
 		WHERE id = $1
 	`
@@ -51,7 +50,6 @@ func (r *postgresPredictionRepo) FindByID(ctx context.Context, id int64) (*domai
 		&p.Filename,
 		&p.PredictedLabel,
 		&p.Confidence,
-		&p.ModelVersion,
 		&p.CreatedAt,
 	)
 	if err != nil {
@@ -65,7 +63,7 @@ func (r *postgresPredictionRepo) FindByID(ctx context.Context, id int64) (*domai
 
 func (r *postgresPredictionRepo) FindAll(ctx context.Context, limit int) ([]*domain.Prediction, error) {
 	const query = `
-		SELECT id, filename, predicted_label, confidence, model_version, created_at
+		SELECT id, filename, predicted_label, confidence, created_at
 		FROM predictions
 		ORDER BY created_at DESC
 		LIMIT $1
@@ -84,7 +82,6 @@ func (r *postgresPredictionRepo) FindAll(ctx context.Context, limit int) ([]*dom
 			&p.Filename,
 			&p.PredictedLabel,
 			&p.Confidence,
-			&p.ModelVersion,
 			&p.CreatedAt,
 		); err != nil {
 			return nil, fmt.Errorf("repository.FindAll scan: %w", err)

@@ -70,9 +70,7 @@ func (c *fastAPIClient) Predict(ctx context.Context, filename string, file io.Re
 	if err := json.NewDecoder(resp.Body).Decode(&aiResp); err != nil {
 		return nil, fmt.Errorf("client.Predict decode response: %w", err)
 	}
-	if aiResp.ModelVersion == "" {
-		aiResp.ModelVersion = "effnet-v1"
-	}
+
 	return &aiResp, nil
 }
 

@@ -88,10 +88,6 @@ export default function PredictionResult({
             <FileImage className="h-4 w-4 shrink-0 text-slate-500" />
             <span className="truncate">{result.filename}</span>
           </div>
-          <div className="flex items-center justify-end gap-2 text-slate-400">
-            <Cpu className="h-4 w-4 shrink-0 text-slate-500" />
-            <span>{result.model_version}</span>
-          </div>
         </div>
       </div>
     </div>
