@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+	"math"
 
 	"github.com/abidalfrz/math-handwritten/internal/domain"
 )
@@ -71,6 +72,9 @@ func (c *fastAPIClient) Predict(ctx context.Context, filename string, file io.Re
 		return nil, fmt.Errorf("client.Predict decode response: %w", err)
 	}
 
+	ratio := math.Pow(10, float64(4))
+	aiResp.Confidence = math.Round(aiResp.Confidence*ratio) / ratio
+	
 	return &aiResp, nil
 }
 
