@@ -12,9 +12,12 @@ import (
 	"time"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
+	"github.com/redis/go-redis/v9"
 
+	"github.com/abidalfrz/math-handwritten/internal/cache"
 	"github.com/abidalfrz/math-handwritten/internal/client"
 	"github.com/abidalfrz/math-handwritten/internal/config"
+	"github.com/abidalfrz/math-handwritten/internal/domain"
 	"github.com/abidalfrz/math-handwritten/internal/handler"
 	"github.com/abidalfrz/math-handwritten/internal/middleware"
 	"github.com/abidalfrz/math-handwritten/internal/repository"
@@ -45,9 +48,24 @@ func main() {
 		os.Exit(1)
 	}
 
+	var predCache domain.PredictionCache
+	rdb := redis.NewClient(&redis.Options{
+		Addr: cfg.RedisAddr,
+	})
+	redisPingCtx, cancelRedisPing := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancelRedisPing()
+	if err := rdb.Ping(redisPingCtx).Err(); err != nil {
+		slog.Warn("redis unavailable, running without cache", "addr", cfg.RedisAddr, "err", err)
+		_ = rdb.Close()
+	} else {
+		slog.Info("redis connected", "addr", cfg.RedisAddr)
+		defer rdb.Close()
+		predCache = cache.NewPredictionCache(rdb)
+	}
+
 	aiClient := client.NewAIClient(cfg.AIServiceURL, time.Duration(15)*time.Second)
 	predRepo := repository.NewPredictionRepository(db)
-	predSvc := service.NewPredictionService(predRepo, aiClient)
+	predSvc := service.NewPredictionService(predRepo, aiClient, predCache)
 	predHandler := handler.NewPredictionHandler(predSvc)
 
 	mux := http.NewServeMux()

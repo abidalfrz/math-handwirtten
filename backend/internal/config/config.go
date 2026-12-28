@@ -10,6 +10,7 @@ type Config struct {
 	AppPort string
 	DatabaseURL string
 	AIServiceURL string
+	RedisAddr string
 }
 
 func Load() Config {
@@ -24,6 +25,7 @@ func Load() Config {
 		AppPort: getEnv("APP_PORT", "8080"),
 		DatabaseURL: dbURL,
 		AIServiceURL: getEnv("AI_SERVICE_URL", "http://localhost:8000/api/predict"),
+		RedisAddr: getEnv("REDIS_ADDR", "localhost:6379"),
 	}
 }
 

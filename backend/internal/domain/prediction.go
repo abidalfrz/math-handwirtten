@@ -12,6 +12,7 @@ var (
 	ErrInvalidFile = errors.New("invalid type of file")
 	ErrAIServiceFailed = errors.New("AI service failed to process the request")
 	ErrInvalidRequest = errors.New("invalid request")
+	ErrCacheMiss = errors.New("cache miss")
 )
 
 type Prediction struct {
@@ -41,4 +42,12 @@ type PredictionService interface {
 	PredictAndSave(ctx context.Context, filename string, file io.Reader) (*Prediction, error)
 	GetByID(ctx context.Context, id int64) (*Prediction, error)
 	List(ctx context.Context, limit int) ([]*Prediction, error)
+}
+
+type PredictionCache interface {
+	GetList(ctx context.Context, limit int) ([]*Prediction, error)
+	SetList(ctx context.Context, limit int, preds []*Prediction, ttl time.Duration) error
+    GetByID(ctx context.Context, id int64) (*Prediction, error)
+    SetByID(ctx context.Context, pred *Prediction, ttl time.Duration)error
+	InvalidateLists(ctx context.Context) error
 }
