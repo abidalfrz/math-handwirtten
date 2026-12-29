@@ -1,13 +1,16 @@
+import pickle
+
 import torch
 from torch import nn
-from torchvision.models import efficientnet_v2_s, EfficientNet_V2_S_Weights
-import pickle 
-from ai.preprocessing import preprocess_image
+from torchvision.models import EfficientNet_V2_S_Weights, efficientnet_v2_s
+
 from ai.config import config
+from ai.preprocessing import preprocess_image
+
 
 class EfficientNetV2Model(nn.Module):
     def __init__(self, num_classes):
-        super(EfficientNetV2Model, self).__init__()
+        super().__init__()
         self.model = efficientnet_v2_s(weights=EfficientNet_V2_S_Weights.DEFAULT)
         self.model.classifier[1] = nn.Sequential(
             nn.Linear(self.model.classifier[1].in_features, 128),

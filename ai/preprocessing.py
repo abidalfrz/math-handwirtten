@@ -1,5 +1,4 @@
 import torch
-from PIL import Image
 from torchvision.transforms import v2
 
 transforms = v2.Compose([
