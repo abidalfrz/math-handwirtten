@@ -27,6 +27,8 @@ services:
   ai:
     image: ghcr.io/${GHCR_OWNER}/mathvision-ai:latest
     restart: unless-stopped
+    volumes:
+      - ./artifacts:/app/ai/artifacts:ro
 
   backend:
     image: ghcr.io/${GHCR_OWNER}/mathvision-backend:latest
