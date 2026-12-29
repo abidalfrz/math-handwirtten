@@ -77,7 +77,7 @@ func main() {
 	mux.HandleFunc("GET /api/predictions", predHandler.List)
 	mux.HandleFunc("GET /api/predictions/{id}", predHandler.GetByID)
 
-	corsMW := middleware.CORS("http://localhost:3000")
+	corsMW := middleware.CORS(cfg.CORSOrigin)
 	srv := &http.Server{
 		Addr:         ":" + cfg.AppPort,
 		Handler:      middleware.Logging(corsMW(mux)),

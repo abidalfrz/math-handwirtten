@@ -11,6 +11,7 @@ type Config struct {
 	DatabaseURL string
 	AIServiceURL string
 	RedisAddr string
+	CORSOrigin string
 }
 
 func Load() Config {
@@ -26,6 +27,7 @@ func Load() Config {
 		DatabaseURL: dbURL,
 		AIServiceURL: getEnv("AI_SERVICE_URL", "http://localhost:8000/api/predict"),
 		RedisAddr: getEnv("REDIS_ADDR", "localhost:6379"),
+		CORSOrigin: getEnv("CORS_ALLOWED_ORIGIN", "*"),
 	}
 }
 
