@@ -1,4 +1,4 @@
-import { CheckCircle2, Cpu, FileImage, ScanLine } from "lucide-react";
+import { CheckCircle2, FileImage, ScanLine } from "lucide-react";
 import type { Prediction } from "@/types/prediction";
 
 interface PredictionResultProps {

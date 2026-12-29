@@ -25,15 +25,29 @@ export default function HomePage() {
       const data = await getPredictions(20);
       setHistory(data);
     } catch {
-      // Biarkan tabel kosong jika backend belum aktif saat pertama dibuka
+
     } finally {
       setHistoryLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    loadHistory();
-  }, [loadHistory]);
+    let cancelled = false;
+
+    getPredictions(20)
+      .then((data) => {
+        if (!cancelled) {
+          setHistory(data);
+        }
+      })
+      .catch(() => {
+        
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handlePredict = async (file: File) => {
     setLoading(true);
